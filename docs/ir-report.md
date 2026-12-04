@@ -20,8 +20,8 @@ initial compromise is earlier than any evidence here.
 
 ## Scope of this report
 
-This is a network-forensic incident response on captured evidence — the week-6
-capture that the lab's network sensor detected. Detection, analysis and the IOC
+This is a network-forensic incident response on captured evidence — the
+[threat hunt](hunt.md)'s capture, which the lab's network sensor detected. Detection, analysis and the IOC
 extraction are **executed** on the real evidence and reproduced by `make ir`. The
 infected host is a Windows machine owned by a third party (the capture is a public
 training exercise), so **containment, eradication and recovery are written as a
@@ -30,9 +30,9 @@ enforce a control itself — the Suricata rules that detect this C2 — it does.
 
 ## 1. Preparation
 
-What was already in place when the incident was found, built over weeks 1–6:
+What was already in place when the incident was found:
 
-- A Wazuh SIEM collecting host logs and, since week 6, network-sensor alerts.
+- A Wazuh SIEM collecting host logs and network-sensor alerts.
 - A network sensor (Suricata + Zeek) over the traffic.
 - Authored detections for host persistence and for this class of network C2.
 - A pinned, reproducible lab, so any finding can be rebuilt and checked.
@@ -43,7 +43,7 @@ detection that opened this case existed before the case did.
 ## 2. Detection and analysis
 
 **How it was detected.** The network sensor's Suricata rules fired on the C2
-traffic and the alerts reached the SIEM (rule 86601). In parallel, the week-6
+traffic and the alerts reached the SIEM (rule 86601). In parallel, the
 threat hunt found the same host from Zeek metadata alone: one internal host
 contacting one external address far more than any other, by raw IP, with no DNS
 lookup.
@@ -100,7 +100,7 @@ The playbook, with this incident's indicators filled in:
 **Recover.**
 - Return the host to service only after reimaging and a clean scan.
 - Watch for re-beaconing to 79.124.78.197 and to the IOCs below for at least a
-  week; the detections from week 6 do this.
+  week; the hunt's Suricata rules do this.
 
 ## 4. Post-incident activity
 
@@ -109,7 +109,7 @@ The playbook, with this incident's indicators filled in:
 - **The host had no process or command logging.** The network sensor caught the
   C2, but nothing on the host would have shown which process opened the
   connection. An endpoint sensor (Sysmon for Windows; auditd/Falco for Linux)
-  is the gap to close — the same gap week 4 and week 5 recorded.
+  is the gap to close — the same gap the coverage run and the detection rules recorded.
 - **The capture starts after infection.** With no record of initial access, the
   root cause is a guess. Earlier and broader capture (or endpoint telemetry)
   would catch the delivery, not just the beacon.

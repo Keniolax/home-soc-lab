@@ -1,7 +1,7 @@
 # Hardening the lab victim to CIS: what moved the score
 
 The victim in this lab is an Ubuntu 24.04 container that runs SSH and a Wazuh agent. It is
-meant to be attacked, so it starts with default settings. This week I hardened it to part of
+meant to be attacked, so it starts with default settings. I hardened it to part of
 the CIS Ubuntu Linux 24.04 Benchmark v1.0.0 and measured the change.
 
 ## The result
@@ -16,7 +16,7 @@ the CIS Ubuntu Linux 24.04 Benchmark v1.0.0 and measured the change.
 
 38 failed checks now pass. Installing the password-quality module made 6 more checks apply, and
 all 6 pass. On some runs the score is 70%, not 71%: one network check depends on the order in
-which Docker applies kernel settings (see "What I learned"). The week 1 detection test still passes after hardening, so the lab still sees
+which Docker applies kernel settings (see "What I learned"). The SSH brute-force detection test still passes after hardening, so the lab still sees
 attacks.
 
 Every number above comes from [`docs/evidence/hardening/`](evidence/hardening/): one folder
@@ -92,7 +92,7 @@ checks it fixes. The script can run twice with the same result.
   order, so this one setting ends up right in some runs and wrong in others. On a normal host,
   files in `/etc/sysctl.d/` apply in a fixed order, so the problem does not arise.
 - **Test that hardening does not break the job.** The victim exists to produce SSH logs for
-  Wazuh. After hardening, the week 1 brute-force test still raises Wazuh rules 5710 and 5712.
+  Wazuh. After hardening, the brute-force test still raises Wazuh rules 5710 and 5712.
 - **Hardening exposed two lab bugs.** Rebuilding the victim on a running lab failed with
   "Duplicate agent name", and the Wazuh API sometimes did not start. Both are fixed: the
   manager now lets a rebuilt agent take over its old name, and the manager's health check

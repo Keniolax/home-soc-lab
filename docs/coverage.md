@@ -1,4 +1,4 @@
-# Detection coverage (week 4)
+# Detection coverage
 
 This measures what the lab's SIEM can actually catch. Seeing a log is not the
 same as having a rule that fires on it, so each technique gets one of three
@@ -27,7 +27,7 @@ real published atomic, not an approximation. The full run evidence is in
 | 🔴 Blind | 11 | all six discovery atomics, Unix shell execution, SSH authorized-keys persistence, chmod, history wiping, credential search |
 
 The two detections are the ones the lab was built for: the brute force chain
-from week 1, and account creation, which `useradd` writes to the system log.
+the lab started with, and account creation, which `useradd` writes to the system log.
 The discovery and execution techniques sent the SIEM **no events at all** — it
 had nothing to rule on, not merely no matching rule. The full matrix with the
 exact rule IDs is in [`evidence/coverage/matrix.md`](evidence/coverage/matrix.md).
@@ -40,12 +40,12 @@ every discovery atomic (T1087.001, T1082, T1033, T1057, T1083, T1046), the
 Unix-shell execution (T1059.004), the credential search (T1552.001), and the
 `chmod` (T1222.002). The whole Execution tactic and most of Discovery are
 invisible. *Fix:* add `auditd` with `execve` rules, or Wazuh command
-monitoring, so the SIEM sees what runs. Week 5 writes the detections.
+monitoring, so the SIEM sees what runs.
 
 **2. No network sensor.** The port scan (T1046) opened connections to a lab
 container and nothing saw them. The SIEM reads host logs only; there is no
 Zeek, Suricata, or flow data. The same gap hides command-and-control and data
-theft. *Fix:* add network detection. Week 6 does this.
+theft. *Fix:* add network detection. The [threat hunt](hunt.md) adds it.
 
 **3. File watching is late and narrow.** The agent's file-integrity monitor
 covers `/etc`, `/bin`, `/usr/bin`, `/usr/sbin`, `/sbin`, and `/boot`, but only

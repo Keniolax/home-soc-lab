@@ -1,7 +1,7 @@
 # Network detection and threat hunting
 
 `make hunt` adds a network sensor to the lab and runs one threat hunt with it.
-Week 4's coverage run found the lab blind to the network: it read host logs only,
+The [coverage run](coverage.md) found the lab blind to the network: it read host logs only,
 so a port scan, command-and-control traffic and data theft all passed unseen.
 This closes that gap. It reads a real malicious capture with Suricata and Zeek,
 ships the Suricata alerts to the SIEM, and hunts the capture for a

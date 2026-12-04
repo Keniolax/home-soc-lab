@@ -14,8 +14,8 @@ operating system and the same libraries, so these findings are the ones a
 credentialed scan of the lab host would raise.
 
 The scanner is Trivy. It reads the installed package versions and checks each
-one against the Ubuntu security feed. Nessus and OpenVAS, the two scanners the
-course names, do not run on the build host: Nessus needs an emailed activation
+one against the Ubuntu security feed. Nessus and OpenVAS do not run on the build
+host: Nessus needs an emailed activation
 code and OpenVAS's images and feed are not reachable here. Trivy does the same
 job for operating-system packages, so the loop is built on it. A real programme
 runs more than one scanner, because each misses things the others catch; this

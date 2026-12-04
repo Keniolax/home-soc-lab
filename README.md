@@ -222,8 +222,8 @@ the run if a fixed finding remains or the deferred one vanishes, so the proof
 can fail. The write-up, [docs/vuln-report.md](docs/vuln-report.md), shows the
 triage and the before/after.
 
-The scanner is Trivy; the two scanners the course names (Nessus, OpenVAS) are
-not reachable on the build host, which is the week's main limit.
+The scanner is Trivy. Nessus and OpenVAS are not reachable on the build host,
+so this round used one scanner, and that is its main limit.
 
 ---
 
@@ -328,8 +328,8 @@ do it, and I run a Linux subset, not the Windows atomics.
   are identical on a live tap; a live interface is a deployment detail. See
   [docs/hunt.md](docs/hunt.md).
 - **No vulnerability detection.** Wazuh's own vulnerability module is off to save disk. See the design decisions above.
-- **One vulnerability scanner.** `make vuln` scans with Trivy only. The two scanners the course
-  names (Nessus, OpenVAS) are not reachable on the build host. A real programme runs more than
+- **One vulnerability scanner.** `make vuln` scans with Trivy only. Nessus and OpenVAS are not
+  reachable on the build host. A real programme runs more than
   one, because each misses what the others catch. See [docs/vuln-report.md](docs/vuln-report.md).
 - **Single node.** One manager and one indexer, with no high availability. If the indexer
   stops, the dashboard shows nothing until it returns.

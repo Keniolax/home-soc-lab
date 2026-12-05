@@ -49,7 +49,7 @@ def build_layer(scored: list[dict]) -> dict:
             "showSubtechniques": False,
         })
     return {
-        "name": "home-soc-lab detection coverage (week 4)",
+        "name": "home-soc-lab detection coverage",
         "versions": {"attack": ATTACK_VERSION, "navigator": "4.9.1", "layer": "4.5"},
         "domain": "enterprise-attack",
         "description": "What the home-soc-lab SIEM detects, logs, or is blind to "

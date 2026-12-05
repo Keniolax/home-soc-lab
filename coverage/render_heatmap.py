@@ -79,7 +79,7 @@ def main() -> int:
             name = "\n".join(textwrap.wrap(_name(t), 34)[:2])
             ax.text(x + 0.22, y + 0.34, name, fontsize=8, color="white", va="center")
 
-    fig.suptitle("home-soc-lab detection coverage — MITRE ATT&CK (week 4)",
+    fig.suptitle("home-soc-lab detection coverage — MITRE ATT&CK",
                  fontsize=15, fontweight="bold", color=INK, y=0.99)
     total = sum(counts.values())
     sub = (f"{counts['detected']} detected   ·   {counts['logged']} logged, not detected"
